@@ -31,6 +31,9 @@ namespace Network.Player
         // プレイヤー死亡時のタグ
         private readonly string PLAYER_DEATH_TAG_NAME = "DeathPlayer";
 
+        private readonly float RESPAWN_JUDGE_HEIGHT = -10.0f;
+        private readonly Vector3 RESPAWN_POSITION = new Vector3(0.0f, 1.5f, -3.0f);
+
         [Header("-- Player Settings --")]
         [Header("プレイヤーの移動速度")]
         [SerializeField] private float moveSpeed = 7.0f;
@@ -180,6 +183,11 @@ namespace Network.Player
             }
 
             if (!Object.HasStateAuthority) return;
+
+            if (transform.position.y >= RESPAWN_JUDGE_HEIGHT)
+            {
+                transform.position = RESPAWN_POSITION;
+            }
 
             // 入力状態の変化を検出
             bool justPressed = input.interactPressed && !PreviousInteractPressed;
