@@ -10,12 +10,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static Unity.Collections.Unicode;
 
 public class PlayerActionUI : MonoBehaviour
 {
     // UI表示時に使用する文字
     private readonly string TO_PICK_UP = "拾う";
+    private readonly string THROW_AWAY = "捨てる";
 
     // アイテム納品箱まで案内する矢印のタグ名
     private readonly string GREEN_ARROW_TAG_NAME = "GreenArrow";
@@ -27,7 +27,9 @@ public class PlayerActionUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI actionText = null;
 
     [Header("アイテム取得時に使用するキャンバス")]
-    [SerializeField] private GameObject worldSpaceCanvas = null;
+    [SerializeField] private GameObject itemCanvas = null;
+    [Header("お宝運搬中表示UI")]
+    [SerializeField] private GameObject playerCanvas = null;
 
     [Header("ゲームパッド用のボタンUI")]
     [SerializeField] private Image actionImageGamepad = null;
@@ -38,6 +40,7 @@ public class PlayerActionUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemPriceText = null;
     [Header("アイテムの運搬人数表示テキスト")]
     [SerializeField] private TextMeshProUGUI itemTransportCountText = null;
+
 
     // 現在触れているアイテムを保持する
     private Collider currentItem = null;
@@ -68,6 +71,8 @@ public class PlayerActionUI : MonoBehaviour
 
         ActionUIDisplay(false);
 
+        playerCanvas.SetActive(false);
+
         // PlayerController が取得できなかった場合は処理を終了
         if (playerController == null) return;
 
@@ -97,10 +102,15 @@ public class PlayerActionUI : MonoBehaviour
             itemInteractable = other.GetComponent<ItemInteractable>();
             itemData = other.GetComponent<Item>();
             currentItem = other;
+            actionText.text = TO_PICK_UP;
+            actionText.fontSize = 0.3f;
             ActionUIDisplay(true);
         }
     }
 
+    /// <summary>
+    /// アイテムに振れている間、UIの表示状態を更新する
+    /// </summary>
     private void OnTriggerStay(Collider other)
     {
         if (playerController == null || !playerController.HasInputAuthority) return;
@@ -114,23 +124,24 @@ public class PlayerActionUI : MonoBehaviour
         ItemUIChangePosition(other.transform);
 
         // 必要人数を取得
-        if (!int.TryParse(itemData.ItemData.ItemTransportCount, out int requiredCount))
-        {
-            return;
-        }
+        if (!int.TryParse(itemData.ItemData.ItemTransportCount, out int requiredCount)) return;
 
         // 必要人数がそろっているか判定
         bool isEnoughPeople = itemInteractable.carriersItem.Count >= requiredCount;
         // 自分が運搬メンバーに含まれているか
         PlayerRef myPlayerRef = playerController.Object.InputAuthority;
-        bool isCarryingItem = false;
-        foreach (PlayerRef playerRef in itemInteractable.carriersItem)
+        // 自分が運搬メンバーに含まれているか
+        bool isCarryingItem = itemInteractable.carriersItem.Contains(myPlayerRef);
+
+        if (isCarryingItem)
         {
-            if (playerRef == myPlayerRef)
-            {
-                isCarryingItem = true;
-                break;
-            }
+            actionText.text = THROW_AWAY;
+            actionText.fontSize = 0.2f;
+        }
+        else
+        {
+            actionText.text = TO_PICK_UP;
+            actionText.fontSize = 0.3f;
         }
 
         // 人数が不足していれば、ほかのプレイヤーも参加できる
@@ -147,10 +158,10 @@ public class PlayerActionUI : MonoBehaviour
         if (playerController == null || !playerController.HasInputAuthority) return;
 
         if (other != currentItem) return;
-
+        // アイテムから離れたら行動UIを非表示
         ActionUIDisplay(false);
 
-        // 持っていないアイテムから離れた場合は参照を解除
+        // 持っていない または　アイテムから離れた場合は参照を解除
         if (itemInteractable == null || !itemInteractable.IsHaveItem)
         {
             currentItem = null;
@@ -167,7 +178,19 @@ public class PlayerActionUI : MonoBehaviour
     private void Update()
     {
         if (playerController == null || !playerController.HasInputAuthority) return;
+        // 現在のアイテムから離れており、アイテムも持っていない場合
+        if (currentItem == null || !currentItem.bounds.Intersects(GetComponent<Collider>().bounds))
+        {
+            if (itemInteractable != null && !itemInteractable.IsHaveItem)
+            {
+                currentItem = null;
+                itemInteractable = null;
+                itemData = null;
 
+                ActionUIDisplay(false);
+                SetVisible(false);
+            }
+        }
         // アイテムを離したとき
         if (itemInteractable == null)
         {
@@ -182,7 +205,7 @@ public class PlayerActionUI : MonoBehaviour
     /// </summary>
     private void ActionUIDisplay(bool display)
     {
-        worldSpaceCanvas.SetActive(display);
+        itemCanvas.SetActive(display);
 
         if (itemData != null && itemInteractable != null)
         {
@@ -203,11 +226,7 @@ public class PlayerActionUI : MonoBehaviour
         }
 
         // 「拾う」テキストを表示、非表示にする
-        if (display)
-        {
-            actionText.text = TO_PICK_UP;
-        }
-        else
+        if (!display)
         {
             actionText.text = "";
         }
@@ -237,7 +256,7 @@ public class PlayerActionUI : MonoBehaviour
     /// </summary>
     private void ItemUIChangePosition(Transform itemPosition)
     {
-        worldSpaceCanvas.transform.position = itemPosition.position;
+        itemCanvas.transform.position = itemPosition.position;
     }
 
     /// <summary>
@@ -246,5 +265,6 @@ public class PlayerActionUI : MonoBehaviour
     public void SetVisible(bool visible)
     {
         greenArrow.gameObject.SetActive(visible);
+        playerCanvas.SetActive(visible);
     }
 }
