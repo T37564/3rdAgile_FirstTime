@@ -118,6 +118,8 @@ namespace Network.Player
             animator = GetComponent<Animator>();
             characterController = GetComponent<CharacterController>();
 
+            characterController.enabled = Object.HasStateAuthority;
+
             // StateAuthority側でネットワーク状態を初期化
             if (Object.HasStateAuthority)
             {
@@ -186,9 +188,9 @@ namespace Network.Player
 
             if (!Object.HasStateAuthority) return;
 
-            if (transform.position.y >= RESPAWN_JUDGE_HEIGHT)
+            if (transform.position.y <= RESPAWN_JUDGE_HEIGHT)
             {
-                transform.position = RESPAWN_POSITION;
+                Respawn();
             }
 
             // 入力状態の変化を検出
@@ -452,6 +454,17 @@ namespace Network.Player
 
             playerHp = 3;
             IsAlive = true;
+        }
+
+        private void Respawn()
+        {
+            if (!Object.HasStateAuthority) return;
+
+            characterController.enabled = false;
+
+            transform.position = RESPAWN_POSITION;
+
+            characterController.enabled = true;
         }
 
 
