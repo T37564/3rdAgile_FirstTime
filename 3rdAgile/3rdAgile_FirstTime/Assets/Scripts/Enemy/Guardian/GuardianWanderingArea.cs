@@ -36,8 +36,22 @@ public class GuardianWanderingArea : NetworkBehaviour
 
     public Vector3 GetRandomPoint()
     {
-        // 徘徊する地面のBoundsを取得
-        Bounds bounds = wanderingGroundPosition.GetComponent<Renderer>().bounds;
+        if (wanderingGroundPosition == null)
+        {
+            Debug.LogWarning("徘徊する床が取得できていません");
+            return transform.position;
+        }
+
+        // 子オブジェクトも含めてColliderを取得
+        Collider groundCollider = wanderingGroundPosition.GetComponentInChildren<Collider>();
+
+        if (groundCollider == null)
+        {
+            Debug.LogWarning("床のColliderが見つかりません");
+            return transform.position;
+        }
+
+        Bounds bounds = groundCollider.bounds;
 
         // Bounds内のランダムな座標を生成
         float randomX = Random.Range(bounds.min.x, bounds.max.x);

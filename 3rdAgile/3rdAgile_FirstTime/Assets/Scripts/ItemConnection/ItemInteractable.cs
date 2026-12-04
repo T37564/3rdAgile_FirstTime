@@ -50,7 +50,7 @@ public class ItemInteractable : NetworkBehaviour, IInteractable
         itemDataStorage = GetComponent<ItemDataStorage>();
 
         // アイテムの必要人数を取得
-        // 必要人数の情報が書かれていなかった場合の保険として1人に設定する（無くてもいい）
+        // 必要人数の情報が書かれていなかった場合の保険として1人に設定する
         RequiredPeople = itemDataStorage.itemData.GetInt("RequiredPeople", 1);
 
         if (itemDataStorage.sampleMasterData.GetString("Name") == "SmallChest" ||
