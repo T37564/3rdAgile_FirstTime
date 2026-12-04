@@ -137,6 +137,8 @@ namespace Network.Player
             // 自分が操作するプレイヤーだけ入力とマップを登録
             if (!Object.HasInputAuthority) return;
 
+            Debug.Log($"POSITION : {transform.position}");
+
             PlayerInputGetter inputGetter = FindAnyObjectByType<PlayerInputGetter>();
 
             if (inputGetter != null)
