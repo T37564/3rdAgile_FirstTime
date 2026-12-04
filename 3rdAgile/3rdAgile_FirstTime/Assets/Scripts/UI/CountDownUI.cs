@@ -3,14 +3,16 @@
 // CountDownUI.cs
 // Create.by TakahashiSaya
 //-----------------------------------------------------------------------------------
-using UnityEngine;
-using TMPro;
-using System.Collections;
 using DG.Tweening;
+using System.Collections;
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class CountDownUI : MonoBehaviour
 {
+    // 説明文表示時間
+    private readonly int GAME_DESCRIPTION_DISPLAY_TIME = 5;
     // カウントダウンの秒数
     private readonly int COUNTDOWN_START_VALUE = 3;
 
@@ -37,6 +39,14 @@ public class CountDownUI : MonoBehaviour
     [Header("カウントダウン時に使用する背景")]
     [SerializeField] private GameObject countDownCanvas = null;
 
+    [Header("ゲーム説明文")]
+    [SerializeField] private Image gameDescription = null;
+
+    private void Awake()
+    {
+        countText.enabled = false;
+    }
+
     /// <summary>
     /// カウントダウン開始処理
     /// </summary>
@@ -45,11 +55,20 @@ public class CountDownUI : MonoBehaviour
         StartCoroutine(PlayCountDown());
     }
 
+
+
     /// <summary>
     /// カウントダウン処理
     /// </summary>
     private IEnumerator PlayCountDown()
     {
+        gameDescription.enabled = true;
+
+        yield return new WaitForSeconds(GAME_DESCRIPTION_DISPLAY_TIME);
+
+        gameDescription.enabled = false;
+
+        countText.enabled = true;
         // テキストの初期化
         countText.text = COUNTDOWN_START_VALUE.ToString();
         // サイズの初期化
