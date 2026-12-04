@@ -2372,6 +2372,7 @@ GameObject:
   - component: {fileID: 5370318167381174542}
   - component: {fileID: 9111324738804703421}
   - component: {fileID: 5403503146103108889}
+  - component: {fileID: 8560645904502293229}
   m_Layer: 11
   m_Name: Room 2
   m_TagString: ItemGround
@@ -2495,6 +2496,18 @@ MonoBehaviour:
     - {fileID: 3964705570497608851}
     wall: {fileID: 4882646585617028878}
   _OpenDirections: 0
+--- !u!114 &8560645904502293229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8634678267424590943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5ea0777e8308943bd9d641534df41c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &8931751302244454624
 GameObject:
   m_ObjectHideFlags: 0

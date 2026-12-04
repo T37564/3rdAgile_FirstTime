@@ -31,6 +31,9 @@ namespace Network.Player
         // プレイヤー死亡時のタグ
         private readonly string PLAYER_DEATH_TAG_NAME = "DeathPlayer";
 
+        private readonly float RESPAWN_JUDGE_HEIGHT = -10.0f;
+        private readonly Vector3 RESPAWN_POSITION = new Vector3(0.0f, 1.5f, -3.0f);
+
         [Header("-- Player Settings --")]
         [Header("プレイヤーの移動速度")]
         [SerializeField] private float moveSpeed = 7.0f;
@@ -115,6 +118,8 @@ namespace Network.Player
             animator = GetComponent<Animator>();
             characterController = GetComponent<CharacterController>();
 
+            characterController.enabled = Object.HasStateAuthority;
+
             // StateAuthority側でネットワーク状態を初期化
             if (Object.HasStateAuthority)
             {
@@ -133,6 +138,8 @@ namespace Network.Player
 
             // 自分が操作するプレイヤーだけ入力とマップを登録
             if (!Object.HasInputAuthority) return;
+
+            Debug.Log($"POSITION : {transform.position}");
 
             PlayerInputGetter inputGetter = FindAnyObjectByType<PlayerInputGetter>();
 
@@ -180,6 +187,11 @@ namespace Network.Player
             }
 
             if (!Object.HasStateAuthority) return;
+
+            if (transform.position.y <= RESPAWN_JUDGE_HEIGHT)
+            {
+                Respawn();
+            }
 
             // 入力状態の変化を検出
             bool justPressed = input.interactPressed && !PreviousInteractPressed;
@@ -442,6 +454,17 @@ namespace Network.Player
 
             playerHp = 3;
             IsAlive = true;
+        }
+
+        private void Respawn()
+        {
+            if (!Object.HasStateAuthority) return;
+
+            characterController.enabled = false;
+
+            transform.position = RESPAWN_POSITION;
+
+            characterController.enabled = true;
         }
 
 
