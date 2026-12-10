@@ -17,7 +17,7 @@ public class GenerateEnemyType
 public class EnemySpawner : MonoBehaviour
 {
     [Header("生成する敵の種類")]
-    [SerializeField] public GenerateEnemyType[] generateEnemys;
+    [SerializeField] private GenerateEnemyType[] generateEnemys;
 
     [Header("生成する敵の数")]
     [SerializeField] private int generateCount = 0;

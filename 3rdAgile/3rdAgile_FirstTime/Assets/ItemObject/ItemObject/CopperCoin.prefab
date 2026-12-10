@@ -167,9 +167,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e567f0cd10943b8488959947c5fe1a76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemInteractable
+  carriers: []
+  _carriersItem: []
+  openRotation: {x: 0, y: 0, z: 0}
+  closeRotation: {x: 0, y: 0, z: 0}
+  chestLid: {fileID: 0}
+  particleObject: {fileID: 0}
+  treasurePickUpAudioObject: {fileID: 0}
   itemDataStorage: {fileID: 0}
   followSpeed: 8
   carryOffset: {x: 0, y: 0.5, z: 0}
+  isCarrying: 0
+  _IsHaveItem:
+    _value: 0
   _IsHelpPeople:
     _value: 0
 --- !u!54 &2142278982236377383
@@ -269,6 +279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemUINameData: {fileID: 11400000, guid: 337e32f1ba98de44f842a8dbebb3b9ce, type: 2}
+  sampleMasterData: {fileID: 0}
 --- !u!1 &6347406299185293961
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,48 +7,8 @@ using UnityEngine.AI;
 
 public class EnemyObjectPlace : MonoBehaviour
 {
-    private List<StageTypeKinds> stageTypeKindList = new();
-
     private Dictionary<StageTypeKinds, List<BoxCollider>> groundDictionary = new();
 
-    
-
-    public void RegisterGrounds()
-    {
-        groundDictionary.Clear();
-        
-        //stageTypeKindList.Clear();
-
-        StageTypeSetting[] stages = FindObjectsByType<StageTypeSetting>(FindObjectsSortMode.None);
-
-        foreach (StageTypeSetting stage in stages)
-        {
-            StageTypeKinds type = stage.StageType;
-            if(!groundDictionary.ContainsKey(type))
-            {
-                groundDictionary[type] = new List<BoxCollider>();
-            }
-
-            Transform[] children = stage.GetComponentsInChildren<Transform>();
-            //Debug.Log($"敵出現地面の登録数: {enemyGroundColliders.Count}");
-            foreach (Transform child in children)
-            {
-                Debug.Log($"敵出現地面: {child.name}");
-                if (!child.CompareTag("ItemGround"))
-                {
-                    Debug.Log("ItemGroundタグがついていないオブジェクトをスキップ: " + child.name);
-                    continue;
-                }
-
-                BoxCollider boxCollider = child.GetComponent<BoxCollider>();
-                if (boxCollider != null)
-                {
-                    Debug.Log("ItemGround登録: " + child.name);
-                    groundDictionary[type].Add(boxCollider);
-                }
-            }
-        }
-    }
 
     public Vector3 GetRandomPosition(StageTypeKinds stageType)
     {
@@ -72,6 +32,7 @@ public class EnemyObjectPlace : MonoBehaviour
                 }
                 BoxCollider boxCollider = child.GetComponent<BoxCollider>();
 
+                // BoxColliderが存在する場合、groundsリストに追加
                 if (boxCollider != null)
                 {
                     grounds.Add(boxCollider);
@@ -87,9 +48,13 @@ public class EnemyObjectPlace : MonoBehaviour
 
             return Vector3.zero;
         }
+
+        // ランダムに1つのBoxColliderを選択
         BoxCollider ground = grounds[Random.Range(0, grounds.Count)];
 
         Physics.SyncTransforms();
+
+        // groundのオブジェクトの範囲を取得
         Bounds boxBounds=ground.bounds;
 
         // 生成位置をランダムに決定する
