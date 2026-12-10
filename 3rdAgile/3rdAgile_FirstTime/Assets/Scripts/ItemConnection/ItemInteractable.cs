@@ -26,6 +26,9 @@ public class ItemInteractable : NetworkBehaviour, IInteractable
 
     [Header("オブジェクトのパーティクル")]
     [SerializeField] private GameObject particleObject;
+
+    [Header("お宝を拾ったときに再生するSE")]
+    [SerializeField] private GameObject treasurePickUpAudioObject;
  
     // IInteractableインターフェースの実装
     public Transform Transform => transform;

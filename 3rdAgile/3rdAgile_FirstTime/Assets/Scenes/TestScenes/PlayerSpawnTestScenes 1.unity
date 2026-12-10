@@ -1836,7 +1836,6 @@ MonoBehaviour:
   - itemPrefab: {fileID: -5405382398450028345, guid: 49e51ce08a845944cb8c38e13bed3558, type: 3}
   - itemPrefab: {fileID: -5405382398450028345, guid: fb4215835552ba744b86a2e5d91f798e, type: 3}
   - itemPrefab: {fileID: -5405382398450028345, guid: 731a17e99bb38d64bb7a4c14251e0ff1, type: 3}
-  - itemPrefab: {fileID: -5405382398450028345, guid: 03ba3854ba7b75f4b90b0e8993f0c96f, type: 3}
   - itemPrefab: {fileID: -5405382398450028345, guid: 7000bb0fef7ebe443a871fa9cb58caf6, type: 3}
   phaseItemTables:
   - phase: 0
@@ -1857,7 +1856,6 @@ MonoBehaviour:
     - itemPrefab: {fileID: -5405382398450028345, guid: 49e51ce08a845944cb8c38e13bed3558, type: 3}
     - itemPrefab: {fileID: -5405382398450028345, guid: fb4215835552ba744b86a2e5d91f798e, type: 3}
     - itemPrefab: {fileID: -5405382398450028345, guid: 731a17e99bb38d64bb7a4c14251e0ff1, type: 3}
-    - itemPrefab: {fileID: -5405382398450028345, guid: 03ba3854ba7b75f4b90b0e8993f0c96f, type: 3}
   - phase: 2
     items:
     - itemPrefab: {fileID: -5405382398450028345, guid: 4db1e3b2815d60f459bdeceb09e9a9ee, type: 3}
@@ -1865,7 +1863,6 @@ MonoBehaviour:
     - itemPrefab: {fileID: -5405382398450028345, guid: 49e51ce08a845944cb8c38e13bed3558, type: 3}
     - itemPrefab: {fileID: -5405382398450028345, guid: fb4215835552ba744b86a2e5d91f798e, type: 3}
     - itemPrefab: {fileID: -5405382398450028345, guid: 731a17e99bb38d64bb7a4c14251e0ff1, type: 3}
-    - itemPrefab: {fileID: -5405382398450028345, guid: 03ba3854ba7b75f4b90b0e8993f0c96f, type: 3}
   - phase: 3
     items:
     - itemPrefab: {fileID: -5405382398450028345, guid: 7000bb0fef7ebe443a871fa9cb58caf6, type: 3}
