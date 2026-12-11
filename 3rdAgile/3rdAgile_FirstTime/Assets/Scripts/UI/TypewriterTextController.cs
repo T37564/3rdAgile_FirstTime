@@ -25,7 +25,10 @@ public class TypewriterTextController : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        typewriterText = loadingText.text;
+        if (typewriterText == "")
+        {
+            typewriterText = loadingText.text;
+        }
         StartCoroutine(ShowLoadingText());
     }
 
