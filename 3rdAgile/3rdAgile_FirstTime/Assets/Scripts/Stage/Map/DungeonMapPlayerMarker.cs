@@ -42,7 +42,7 @@ public class DungeonMapPlayerMarker : MonoBehaviour
         }
 
         // ƒ}ƒbƒv¶¬Š®—¹‘Ò‚¿
-        if (!mapGenerator.generated)
+        if (!mapGenerator.IsGenerated)
         {
             playerMarker.gameObject.SetActive(false);
             return;

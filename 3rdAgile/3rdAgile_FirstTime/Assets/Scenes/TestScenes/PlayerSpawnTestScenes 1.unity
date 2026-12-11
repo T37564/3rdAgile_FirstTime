@@ -705,6 +705,7 @@ GameObject:
   - component: {fileID: 331936410}
   - component: {fileID: 331936409}
   - component: {fileID: 331936411}
+  - component: {fileID: 331936412}
   m_Layer: 5
   m_Name: MapPanel
   m_TagString: Untagged
@@ -784,6 +785,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonMapPlayerMarker
   mapGenerator: {fileID: 517438336}
   playerMarker: {fileID: 1012356333}
+--- !u!114 &331936412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331936407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b56046816e2e855478d9931cb28ab1ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMapMemberMarker
+  mapGenerator: {fileID: 517438336}
+  memberMarkerPrefab: {fileID: 2415537315828853849, guid: 68166a4321863d945b128cf8f1dd8d1d, type: 3}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  deadColor: {r: 1, g: 0, b: 0, a: 1}
+  holdingColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!1 &385890813
 GameObject:
   m_ObjectHideFlags: 0
@@ -2552,7 +2570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.9056604, g: 0.86168146, b: 0.3787824, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
