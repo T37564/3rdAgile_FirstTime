@@ -22,9 +22,13 @@ public class DungeonMapGenerater : MonoBehaviour
     [SerializeField] private Color roomColor = Color.cyan;
     [SerializeField] private Color corridorColor = Color.green;
     [SerializeField] private Color startRoomColor = Color.yellow;
+    [SerializeField] private Color backgroundColor = Color.gray;
 
     private Texture2D generatedTexture;
     public bool IsGenerated {  get; private set; }
+
+    [Header("Map Appearance")]
+    [SerializeField, Range(0.1f, 1.0f)] private float corridorWidthRatio = 0.35f;
 
     private void Update()
     {
@@ -50,6 +54,7 @@ public class DungeonMapGenerater : MonoBehaviour
         int maxX = int.MinValue;
         int maxY = int.MinValue;
 
+        // ƒ}ƒbƒv‚Ì•`‰æ”ÍˆÍ‚ðŽæ“¾
         for (int i = 0; i < count; i++)
         {
             MapChunkData chunk = mapSync.Chunks[i];
@@ -67,10 +72,28 @@ public class DungeonMapGenerater : MonoBehaviour
         int width = mapWidthInChunks * PIXEL_PER_CHUNK;
         int height = mapHeightInChunks * PIXEL_PER_CHUNK;
 
-        generatedTexture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        // ƒeƒNƒXƒ`ƒƒ¶¬
+        generatedTexture = new Texture2D(
+            width,
+            height,
+            TextureFormat.RGBA32,
+            false
+        );
 
+        generatedTexture.filterMode = FilterMode.Point;
+        generatedTexture.wrapMode = TextureWrapMode.Clamp;
+
+        // ”wŒiF‚Å‰Šú‰»
         Color[] pixels = new Color[width * height];
 
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            pixels[i] = backgroundColor;
+        }
+
+        generatedTexture.SetPixels(pixels);
+
+        // •”‰®‚Æ’Ê˜H‚ð•`‰æ
         for (int i = 0; i < count; i++)
         {
             MapChunkData chunk = mapSync.Chunks[i];
@@ -80,26 +103,13 @@ public class DungeonMapGenerater : MonoBehaviour
                 MapChunkType.StartRoom => startRoomColor,
                 MapChunkType.Room => roomColor,
                 MapChunkType.Corridor => corridorColor,
-                _ => Color.clear
+                _ => backgroundColor
             };
 
-            int startX = (chunk.X - minX) * PIXEL_PER_CHUNK;
-            int startY = (chunk.Y - minY) * PIXEL_PER_CHUNK;
-
-            for (int y = 0; y < PIXEL_PER_CHUNK; y++)
-            {
-                for (int x = 0; x < PIXEL_PER_CHUNK; x++)
-                {
-                    int pixelX = startX + x;
-                    int pixelY = startY + y;
-
-                    pixels[pixelY * width + pixelX] = color;
-                }
-            }
+            DrawChunk(generatedTexture, chunk, color);
         }
-        generatedTexture.SetPixels(pixels);
-        generatedTexture.filterMode = FilterMode.Point;
-        generatedTexture.Apply(false, true);
+
+        generatedTexture.Apply();
 
         mapImage.texture = generatedTexture;
     }
@@ -133,6 +143,55 @@ public class DungeonMapGenerater : MonoBehaviour
         Rect rect = MapRect.rect;
 
         return new Vector2((normalizedX - MapRect.pivot.x) * rect.width, (normalizedY - MapRect.pivot.y) * rect.height);
+    }
+
+    private void DrawChunk(Texture2D texture, MapChunkData chunk, Color color)
+    {
+        int size = PIXEL_PER_CHUNK;
+
+        int startX = (chunk.X - minX) * size;
+        int startY = (chunk.Y - minY) * size;
+
+        int drawWidth = size;
+        int drawHeight = size;
+
+        // ’Ê˜H‚Ìê‡‚¾‚¯•`‰æ”ÍˆÍ‚ðk‚ß‚é
+        if (chunk.Type == MapChunkType.Corridor)
+        {
+            int corridorWidth = Mathf.Clamp(
+                Mathf.RoundToInt(size * corridorWidthRatio),
+                1,
+                size
+            );
+
+            bool isHorizontal = chunk.X % 2 != 0;
+
+            if (isHorizontal)
+            {
+                // ‰¡’Ê˜HFc•‚ðk‚ß‚é
+                drawHeight = corridorWidth;
+                startY += (size - drawHeight) / 2;
+            }
+            else
+            {
+                // c’Ê˜HF‰¡•‚ðk‚ß‚é
+                drawWidth = corridorWidth;
+                startX += (size - drawWidth) / 2;
+            }
+        }
+
+        // Žw’è”ÍˆÍ‚ð“h‚è‚Â‚Ô‚·
+        for (int y = 0; y < drawHeight; y++)
+        {
+            for (int x = 0; x < drawWidth; x++)
+            {
+                texture.SetPixel(
+                    startX + x,
+                    startY + y,
+                    color
+                );
+            }
+        }
     }
 
     private void OnDestroy()
