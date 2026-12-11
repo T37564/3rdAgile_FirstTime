@@ -56,11 +56,13 @@ public class PlayerSpawner : MonoBehaviour, INetworkRunnerCallbacks
     {
         if(!runner.IsServer) return;
 
+        // プレイヤー一覧から退出者を削除
+        players.Remove(player);
+
         // ゲスト側が抜けた際の処理
         if (playerObjects.TryGetValue(player, out NetworkObject playerObject))
         {
             runner.Despawn(playerObject);
-
             playerObjects.Remove(player);
         }
     }
