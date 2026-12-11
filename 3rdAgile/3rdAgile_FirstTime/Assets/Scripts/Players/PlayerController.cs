@@ -26,6 +26,8 @@ namespace Network.Player
         public event Action OnPlayerDied;
         public event Action OnPlayerRevived;
         #endregion
+
+        #region READONLY
         // プレイヤーのタグ
         private readonly string PLAYER_TAG_NAME = "Player";
         // プレイヤー死亡時のタグ
@@ -33,6 +35,7 @@ namespace Network.Player
 
         private readonly float RESPAWN_JUDGE_HEIGHT = -10.0f;
         private readonly Vector3 RESPAWN_POSITION = new Vector3(0.0f, 1.5f, -3.0f);
+        #endregion
 
         [Header("-- Player Settings --")]
         [Header("プレイヤーの移動速度")]
@@ -99,6 +102,8 @@ namespace Network.Player
         [SerializeField] private Vector3 startAreaCenter;
         [SerializeField] private Vector3 startAreaSize;
 
+        private DungeonMapMemberMarker memberMarker;
+
         /// <summary>
         /// InGameUIController の参照取得
         /// </summary>
@@ -120,7 +125,7 @@ namespace Network.Player
 
             characterController.enabled = Object.HasStateAuthority;
 
-            // StateAuthority側でネットワーク状態を初期化
+            // StateAuthority側で初期化
             if (Object.HasStateAuthority)
             {
                 IsAlive = true;
@@ -131,16 +136,24 @@ namespace Network.Player
                 isInStartArea = true;
             }
 
-            // ローカルの状態を初期化
             prevAlive = IsAlive;
             prevHoldingItem = IsHoldingItem;
             prevHp = playerHp;
 
-            // 自分が操作するプレイヤーだけ入力とマップを登録
-            if (!Object.HasInputAuthority) return;
+            // 仲間のプレイヤーをマップに登録
+            if (!Object.HasInputAuthority)
+            {
+                memberMarker = FindAnyObjectByType<DungeonMapMemberMarker>();
 
-            Debug.Log($"POSITION : {transform.position}");
+                if (memberMarker != null)
+                {
+                    memberMarker.RegisterMember(this);
+                }
 
+                return;
+            }
+
+            // 以下は自分のプレイヤー専用処理
             PlayerInputGetter inputGetter = FindAnyObjectByType<PlayerInputGetter>();
 
             if (inputGetter != null)
@@ -492,5 +505,13 @@ namespace Network.Player
             Revive();
         }
 
+
+        public override void Despawned(NetworkRunner runner, bool hasState)
+        {
+            if (memberMarker != null)
+            {
+                memberMarker.UnregisterMember(this);
+            }
+        }
     }
 }

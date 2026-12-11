@@ -24,18 +24,18 @@ public class DungeonMapGenerater : MonoBehaviour
     [SerializeField] private Color startRoomColor = Color.yellow;
 
     private Texture2D generatedTexture;
-    public bool generated {  get; private set; }
+    public bool IsGenerated {  get; private set; }
 
     private void Update()
     {
-        if(generated) return;
+        if(IsGenerated) return;
         if(mapSync == null || mapSync.Object == null || !mapSync.Object.IsValid) return;
         if(!mapSync.IsMapReady) return;
         if (mapSync.ChunkCount <= 0) return;
 
         GenerateMap();
 
-        generated = true;
+        IsGenerated = true;
     }
 
     private void GenerateMap()
@@ -119,7 +119,7 @@ public class DungeonMapGenerater : MonoBehaviour
 
     public Vector2 WorldToMapPosition(Vector3 worldPosition)
     {
-        if(!generated || mapSync.ChunkSize <= 0.0f) return Vector2.zero;
+        if(!IsGenerated || mapSync.ChunkSize <= 0.0f) return Vector2.zero;
 
         Vector3 origin = mapSync.StageOrigin;
         float chunkSize = mapSync.ChunkSize;
