@@ -3850,11 +3850,11 @@ ParticleSystem:
     radiusScale: 0.3
     collidesWith:
       serializedVersion: 2
-      m_Bits: 8
+      m_Bits: 5640
     maxCollisionShapes: 360
     quality: 0
     voxelSize: 0.5
-    collisionMessages: 0
+    collisionMessages: 1
     collidesWithDynamic: 1
     interiorCollisions: 0
   TriggerModule:
@@ -10024,6 +10024,7 @@ MonoBehaviour:
   closeRotation: {x: -70, y: 90, z: 0}
   chestLid: {fileID: 2150176603108373777}
   particleObject: {fileID: 4588868771497273820}
+  treasurePickUpAudioObject: {fileID: 0}
   itemDataStorage: {fileID: 0}
   followSpeed: 8
   carryOffset: {x: 0, y: 0.5, z: 0}
