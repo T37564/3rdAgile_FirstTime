@@ -13889,7 +13889,7 @@ ParticleSystem:
     radiusScale: 0.3
     collidesWith:
       serializedVersion: 2
-      m_Bits: 8
+      m_Bits: 5640
     maxCollisionShapes: 360
     quality: 0
     voxelSize: 0.5

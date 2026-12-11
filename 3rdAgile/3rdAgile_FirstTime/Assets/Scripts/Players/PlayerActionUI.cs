@@ -256,7 +256,9 @@ public class PlayerActionUI : MonoBehaviour
     /// </summary>
     private void ItemUIChangePosition(Transform itemPosition)
     {
-        itemCanvas.transform.position = itemPosition.position;
+        Vector3 item=new Vector3(itemPosition.position.x, itemPosition.position.y + 0.5f, itemPosition.position.z);
+        // UIの表示位置を更新
+        itemCanvas.transform.position = item;
     }
 
     /// <summary>
