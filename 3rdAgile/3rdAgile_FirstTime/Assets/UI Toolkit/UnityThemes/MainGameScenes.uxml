@@ -49,4 +49,8 @@
     <ui:VisualElement name="DisconnectedMessage" style="flex-grow: 1; position: absolute; top: 30%; left: 25%; background-color: rgb(255, 255, 255); width: 50%; height: 40%; border-top-width: 10px; border-right-width: 10px; border-bottom-width: 10px; border-left-width: 10px; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); display: none;">
         <ui:Label text="リーダーが退室しました。&#10;タイトルに戻ります。" name="ConnectionStoppedText" style="position: absolute; font-size: 70px; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Stick-Regular.ttf?fileID=12800000&amp;guid=bbab80509104cca429e08bc385981394&amp;type=3#Stick-Regular&quot;); -unity-text-align: middle-center; width: 100%; height: 100%; color: rgb(255, 0, 0); -unity-font-style: normal;"/>
     </ui:VisualElement>
+    <ui:VisualElement name="EndGame" style="flex-grow: 1; position: absolute; width: 100%; height: 100%; opacity: 0;">
+        <ui:VisualElement name="BlackImage" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.7); position: absolute; width: 100%; height: 100%;"/>
+        <ui:Label text="終 了" name="EndText" style="position: absolute; font-size: 400%; color: rgb(255, 255, 255); -unity-font-style: bold; -unity-text-align: middle-center; width: 100%; height: 100%; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Stick-Regular.ttf?fileID=12800000&amp;guid=bbab80509104cca429e08bc385981394&amp;type=3#Stick-Regular&quot;); opacity: 1;"/>
+    </ui:VisualElement>
 </ui:UXML>

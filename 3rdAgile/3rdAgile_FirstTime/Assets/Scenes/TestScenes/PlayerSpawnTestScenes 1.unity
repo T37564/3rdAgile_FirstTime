@@ -863,6 +863,7 @@ MonoBehaviour:
     timeInSeconds: 30
   - phase: 3
     timeInSeconds: 60
+  isGameEnd: 0
 --- !u!4 &385890816
 Transform:
   m_ObjectHideFlags: 0
@@ -1573,6 +1574,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InGameUIController
   scoreUI: {fileID: 1287500634}
   uiDocument: {fileID: 790305688}
+  gameTimer: {fileID: 385890815}
 --- !u!1 &742696466
 GameObject:
   m_ObjectHideFlags: 0
