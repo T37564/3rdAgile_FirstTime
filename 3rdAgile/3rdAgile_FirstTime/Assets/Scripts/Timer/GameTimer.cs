@@ -49,7 +49,7 @@ public class GameTimer : NetworkBehaviour
     private NetworkBool isStartedTimer { get; set; }
 
     // スコアUI表示するためのフラグ
-    private bool isShowScore = false;
+    public bool isGameEnd = false;
 
     private bool isSpawned = false;
 
@@ -91,18 +91,11 @@ public class GameTimer : NetworkBehaviour
     {
         if(!isSpawned) return;
 
-        if (isShowScore) return;
+        if (isGameEnd) return;
 
         if (CurrentPhase == GamePhase.Finished)
         {
-            isShowScore = true;
-
-            InGameUIController uiController = FindAnyObjectByType<InGameUIController>();
-
-            if (uiController != null)
-            {
-                uiController.ShowScoreUI();
-            }
+            isGameEnd = true;
         }
     }
 
