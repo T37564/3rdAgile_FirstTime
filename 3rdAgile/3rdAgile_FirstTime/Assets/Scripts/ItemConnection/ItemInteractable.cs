@@ -27,9 +27,6 @@ public class ItemInteractable : NetworkBehaviour, IInteractable
     [Header("オブジェクトのパーティクル")]
     [SerializeField] private GameObject particleObject;
 
-    [Header("お宝を拾ったときに再生するSE")]
-    [SerializeField] private GameObject treasurePickUpAudioObject;
- 
     // IInteractableインターフェースの実装
     public Transform Transform => transform;
 
@@ -62,7 +59,7 @@ public class ItemInteractable : NetworkBehaviour, IInteractable
         {
             OpenChest();
         }
-            
+
     }
 
     public bool CanInteract(PlayerController player)
@@ -124,8 +121,15 @@ public class ItemInteractable : NetworkBehaviour, IInteractable
     /// </summary>
     private void OpenChest()
     {
+        Debug.Log(
+        $"OpenChest呼び出し: {gameObject.name}\n" +
+        $"設定角度: {openRotation}\n" +
+        $"変更前の角度: {chestLid.localEulerAngles}"
+    );
         chestLid.localRotation = Quaternion.Euler(openRotation);
         particleObject.SetActive(true);
+
+        Debug.Log($"変更後の角度: {chestLid.localEulerAngles}");
     }
 
     /// <summary>
@@ -134,6 +138,7 @@ public class ItemInteractable : NetworkBehaviour, IInteractable
     /// </summary>
     private void CloseChest()
     {
+        Debug.Log("宝箱を閉じる");
         chestLid.localRotation = Quaternion.Euler(closeRotation);
         particleObject.SetActive(false);
     }

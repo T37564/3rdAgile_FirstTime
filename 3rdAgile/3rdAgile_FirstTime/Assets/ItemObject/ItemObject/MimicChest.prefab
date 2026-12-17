@@ -41,7 +41,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 389608143716778330}
   serializedVersion: 8
-  lengthInSec: 1
+  lengthInSec: 3
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -56,7 +56,7 @@ ParticleSystem:
   startDelay:
     serializedVersion: 2
     minMaxState: 0
-    scalar: 0.3
+    scalar: 0
     minScalar: 0
     maxCurve:
       serializedVersion: 2
@@ -5037,7 +5037,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &164669240061238328
 Transform:
   m_ObjectHideFlags: 0
@@ -10023,8 +10023,7 @@ MonoBehaviour:
   openRotation: {x: -15, y: 90, z: 0}
   closeRotation: {x: -70, y: 90, z: 0}
   chestLid: {fileID: 2150176603108373777}
-  particleObject: {fileID: 4588868771497273820}
-  treasurePickUpAudioObject: {fileID: 0}
+  particleObject: {fileID: 389608143716778330}
   itemDataStorage: {fileID: 0}
   followSpeed: 8
   carryOffset: {x: 0, y: 0.5, z: 0}

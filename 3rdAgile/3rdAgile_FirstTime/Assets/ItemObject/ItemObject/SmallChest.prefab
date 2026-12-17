@@ -405,8 +405,7 @@ MonoBehaviour:
   openRotation: {x: -15, y: 90, z: 0}
   closeRotation: {x: -70, y: 90, z: 0}
   chestLid: {fileID: 7987618042586992976}
-  particleObject: {fileID: 7258107356377623808}
-  treasurePickUpAudioObject: {fileID: 0}
+  particleObject: {fileID: 7923803203954956912}
   itemDataStorage: {fileID: 0}
   followSpeed: 8
   carryOffset: {x: 0, y: 0.5, z: 0}
