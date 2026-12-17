@@ -352,8 +352,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2, y: 1.5, z: 1}
-  m_Center: {x: 0, y: 0.25, z: 0}
+  m_Size: {x: 1.2, y: 2, z: 1}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!114 &1397100366237517205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -405,8 +405,7 @@ MonoBehaviour:
   openRotation: {x: -15, y: 90, z: 0}
   closeRotation: {x: -70, y: 90, z: 0}
   chestLid: {fileID: 7987618042586992976}
-  particleObject: {fileID: 7258107356377623808}
-  treasurePickUpAudioObject: {fileID: 0}
+  particleObject: {fileID: 7923803203954956912}
   itemDataStorage: {fileID: 0}
   followSpeed: 8
   carryOffset: {x: 0, y: 0.5, z: 0}
